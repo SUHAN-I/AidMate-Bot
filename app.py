@@ -1,8 +1,4 @@
 
-
-
-PY icon
-app
 import io
 import os
 import re
