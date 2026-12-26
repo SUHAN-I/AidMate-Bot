@@ -3,6 +3,7 @@ import os
 import re
 import json
 import string
+from pathlib import Path
 import streamlit as st
 from groq import Groq
 from gtts import gTTS
@@ -17,18 +18,30 @@ st.set_page_config(
     page_icon="🩺",
 )
 
-API_KEY = (
-    st.secrets.get("api_key")
-    or st.secrets.get("GROQ_API_KEY")
-    or os.environ.get("GROQ_API_KEY")
-)
 
-PRIMARY_MODEL = st.secrets.get("groq_model", "openai/gpt-oss-120b")
+def get_secret(key: str, default: str | None = None) -> str | None:
+    """Safely read from st.secrets or environment variables without crashing if secrets.toml is missing."""
+    try:
+        if key in st.secrets:
+            val = st.secrets[key]
+            if val is not None and str(val).strip():
+                return str(val).strip()
+    except Exception:
+        pass
+    env_val = os.environ.get(key)
+    if env_val is not None and env_val.strip():
+        return env_val.strip()
+    return default
+
+
+API_KEY = get_secret("api_key") or get_secret("GROQ_API_KEY")
+PRIMARY_MODEL = get_secret("groq_model", "openai/gpt-oss-120b") or "openai/gpt-oss-120b"
+
 FALLBACK_MODELS = [PRIMARY_MODEL]
 if "openai/gpt-oss-20b" not in FALLBACK_MODELS:
     FALLBACK_MODELS.append("openai/gpt-oss-20b")
 
-JSON_FILE = "data.json"
+JSON_FILE = Path(__file__).resolve().parent / "data.json"
 LOGO_URL = "https://aidmate-app.netlify.app/AidMate-removebg-preview.png"
 
 STOPWORDS = {
@@ -40,15 +53,21 @@ STOPWORDS = {
 
 # ========================== Load JSON ==========================
 @st.cache_data
-def load_json():
-    with open(JSON_FILE, "r", encoding="utf-8") as f:
+def load_json(path: str) -> list[dict]:
+    with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
-data = load_json()
+
+try:
+    data = load_json(str(JSON_FILE))
+    json_load_error = None
+except Exception as load_err:
+    data = []
+    json_load_error = str(load_err)
+
 
 # ========================== Utility Functions ==========================
 def detect_language(text: str) -> str:
-    # Urdu Unicode range check first for short queries
     if re.search(r"[\u0600-\u06FF]", text):
         return "urdu"
     try:
@@ -56,9 +75,11 @@ def detect_language(text: str) -> str:
     except Exception:
         return "english"
 
+
 def tokenize(text: str) -> set[str]:
     clean = text.lower().translate(str.maketrans("", "", string.punctuation))
     return {w for w in clean.split() if w not in STOPWORDS and len(w) > 1}
+
 
 def search_json(query: str, top_k: int = 2) -> list[dict]:
     """Match query against tag and patterns in data.json, skipping blank responses."""
@@ -76,16 +97,17 @@ def search_json(query: str, top_k: int = 2) -> list[dict]:
         patterns = entry.get("patterns", [])
 
         score = 0
-        if tag_lower and (tag_lower in q_lower or q_lower in tag_lower):
-            score += 5
+        if tag_lower:
+            if re.search(rf"\b{re.escape(tag_lower)}\b", q_lower):
+                score += 5
+            elif len(q_lower) >= 3 and q_lower in tag_lower:
+                score += 4
 
-        tag_tokens = tokenize(tag)
-        score += 3 * len(q_tokens & tag_tokens)
+        score += 3 * len(q_tokens & tokenize(tag))
 
         best_pattern_overlap = 0
         for p in patterns:
-            overlap = len(q_tokens & tokenize(p))
-            best_pattern_overlap = max(best_pattern_overlap, overlap)
+            best_pattern_overlap = max(best_pattern_overlap, len(q_tokens & tokenize(p)))
         score += best_pattern_overlap
 
         if score > 0:
@@ -94,9 +116,10 @@ def search_json(query: str, top_k: int = 2) -> list[dict]:
     scored.sort(key=lambda x: x[0], reverse=True)
     return [item for _, item in scored[:top_k]]
 
+
 def build_messages(question: str, matched_entries: list[dict], language: str) -> list[dict]:
     if language == "urdu":
-        system_prompt = (
+        instructions = (
             "آپ ایک ذمہ دار تعلیمی فرسٹ ایڈ اسسٹنٹ ہیں۔ صرف صاف، ہمدرد اور آسان نکات میں ابتدائی طبی امداد کے اقدامات لکھیں۔ "
             "جواب کو دو واضح حصوں میں تقسیم کریں:\n"
             "1. ✅ بڑوں کے لیے ابتدائی طبی امداد\n"
@@ -108,7 +131,7 @@ def build_messages(question: str, matched_entries: list[dict], language: str) ->
             "- اگر دی گئی ریفرنس معلومات سے کوئی غیر محفوظ یا غلط نکتہ لگے تو اسے نظرانداز کریں اور محفوظ رہنمائی دیں۔"
         )
     else:
-        system_prompt = (
+        instructions = (
             "You are an educational emergency first-aid assistant. Provide clear, calm, step-by-step "
             "guidance separated into two sections:\n"
             "1. ✅ Adult First Aid Guidance\n"
@@ -116,7 +139,8 @@ def build_messages(question: str, matched_entries: list[dict], language: str) ->
             "Rules:\n"
             "- Use simple bullet points and mention red-flag symptoms requiring immediate emergency medical care.\n"
             "- Do not impersonate a doctor or paramedic, and do not claim to diagnose.\n"
-            "- Use the reference notes below when relevant, but ignore anything outdated or unsafe (for example, oral medications are never applied topically)."
+            "- Use the reference notes below when relevant, but ignore anything outdated or unsafe "
+            "(for example, oral medications are never applied topically)."
         )
 
     ref_text = ""
@@ -128,53 +152,84 @@ def build_messages(question: str, matched_entries: list[dict], language: str) ->
                 lines.append(f"- {r}")
         ref_text = "\n\nReference notes:\n" + "\n".join(lines)
 
-    return [
-        {"role": "system", "content": system_prompt},
-        {"role": "user", "content": f"User question: {question}{ref_text}"},
-    ]
+    # Single user message aligns with Groq's reasoning-model guidance.
+    combined = f"{instructions}\n\nUser question: {question}{ref_text}"
+    return [{"role": "user", "content": combined}]
+
+
+def call_model(client: Groq, model_id: str, messages: list[dict]):
+    kwargs = {
+        "model": model_id,
+        "messages": messages,
+        "temperature": 0.6,
+        "max_completion_tokens": 2048,
+        "top_p": 0.95,
+        "stream": False,
+    }
+    if model_id.startswith("openai/gpt-oss-"):
+        kwargs["reasoning_effort"] = "low"
+        kwargs["include_reasoning"] = False
+
+    try:
+        return client.chat.completions.create(**kwargs)
+    except TypeError:
+        # Fallback if an older groq SDK version is cached in the environment
+        kwargs.pop("reasoning_effort", None)
+        kwargs.pop("include_reasoning", None)
+        return client.chat.completions.create(**kwargs)
+
 
 def generate_answer(messages: list[dict]) -> tuple[str, str]:
     if not API_KEY:
-        raise RuntimeError("Groq API key not found. Set `api_key` or `GROQ_API_KEY` in Streamlit Secrets.")
+        raise RuntimeError(
+            "Groq API key not found. Add `api_key = \"gsk_...\"` (or `GROQ_API_KEY`) in Streamlit Secrets."
+        )
 
-    client = Groq(api_key=API_KEY)
-    last_error = None
+    client = Groq(api_key=API_KEY, timeout=45.0, max_retries=1)
+    errors = []
 
     for model_id in FALLBACK_MODELS:
         try:
-            response = client.chat.completions.create(
-                model=model_id,
-                messages=messages,
-                temperature=0.5,
-                max_completion_tokens=2048,
-                top_p=1,
-                reasoning_effort="low",
-                include_reasoning=False,
-                stream=False,
-            )
+            response = call_model(client, model_id, messages)
             content = (response.choices[0].message.content or "").strip()
             if content:
                 return content, model_id
-            last_error = RuntimeError(f"Empty response returned by {model_id}.")
-        except Exception as e:
-            last_error = e
+            errors.append(f"{model_id}: returned an empty response")
+        except Exception as err:
+            status_code = getattr(err, "status_code", None)
+            if status_code == 401:
+                raise RuntimeError(
+                    "Invalid Groq API key (401). Generate a new key at console.groq.com and update Streamlit Secrets."
+                ) from err
 
-    raise RuntimeError(f"All configured models failed. Last error: {last_error}")
+            resp = getattr(err, "response", None)
+            headers = getattr(resp, "headers", None)
+            retry_after = headers.get("retry-after") if headers else None
+            if status_code == 429 and retry_after:
+                errors.append(f"{model_id}: rate limit hit (429, retry after {retry_after}s) — {err}")
+            else:
+                errors.append(f"{model_id}: {err}")
+
+    raise RuntimeError("All configured models failed:\n- " + "\n- ".join(errors))
+
 
 def clean_text_for_tts(text: str) -> str:
-    # Remove markdown formatting and emojis so gTTS reads cleanly
+    text = text.replace("_", " ")
     text = re.sub(r"[#*`_~>]+", "", text)
     text = re.sub(r"[^\w\s.,!?;:'\"()\-\u0600-\u06FF]", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
+    return re.sub(r"\s+", " ", text).strip()
+
 
 def text_to_audio_bytes(text: str, language: str) -> bytes:
     cleaned = clean_text_for_tts(text)
+    if not cleaned:
+        return b""
     tts = gTTS(text=cleaned, lang="ur" if language == "urdu" else "en")
     buf = io.BytesIO()
     tts.write_to_fp(buf)
     buf.seek(0)
     return buf.read()
+
 
 # ========================== Custom CSS ==========================
 st.markdown(
@@ -211,10 +266,7 @@ st.markdown(
 
 # ========================== Sidebar ==========================
 with st.sidebar:
-    try:
-        st.image(LOGO_URL, width=150)
-    except Exception:
-        pass
+    st.image(LOGO_URL, width=150)
     st.markdown("### 🩺 AidMate Assistant")
     st.markdown("Try asking (covered in local JSON):")
     st.markdown("- Cuts treatment\n- Fever guidance\n- Fracture steps\n- Snake bite first aid")
@@ -224,10 +276,7 @@ with st.sidebar:
 # ========================== Header ==========================
 col1, col2 = st.columns([1, 3])
 with col1:
-    try:
-        st.image(LOGO_URL, width=120)
-    except Exception:
-        pass
+    st.image(LOGO_URL, width=120)
 with col2:
     st.markdown("## AidMate – Bilingual First-Aid Assistant")
 
@@ -235,6 +284,9 @@ st.info(
     "Disclaimer: AidMate is an educational prototype and not a substitute for professional medical care. "
     "In a severe emergency, call your local emergency number (e.g., 1122 in Pakistan) immediately."
 )
+
+if json_load_error:
+    st.warning(f"Local reference data (data.json) could not be loaded: {json_load_error}")
 
 # ========================== Input UI ==========================
 st.write("Ask your emergency question in **English or Urdu**.")
@@ -249,25 +301,29 @@ if st.button("🚑 Get Emergency Help") and user_query.strip():
         try:
             ai_output, used_model = generate_answer(messages)
         except Exception as err:
-            st.error(f"Could not generate guidance right now: {err}")
-            st.stop()
+            st.error(f"Could not generate guidance right now:\n\n{err}")
+        else:
+            st.markdown("### Assistant Guidance")
+            with st.container(border=True):
+                if lang == "urdu":
+                    st.markdown('<span class="rtl-marker"></span>', unsafe_allow_html=True)
+                st.markdown(ai_output)
 
-        st.markdown("### Assistant Guidance")
-        with st.container(border=True):
-            if lang == "urdu":
-                st.markdown('<span class="rtl-marker"></span>', unsafe_allow_html=True)
-            st.markdown(ai_output)
+            st.caption(f"Model used: {used_model}")
 
-        if json_match:
-            with st.expander("View matched reference entries from data.json"):
-                st.json(json_match)
+            if json_match:
+                with st.expander("View matched reference entries from data.json"):
+                    st.json(json_match)
 
-        st.markdown("### Voice Output")
-        try:
-            audio_bytes = text_to_audio_bytes(ai_output, lang)
-            st.audio(audio_bytes, format="audio/mp3")
-        except Exception as tts_err:
-            st.warning(f"Audio playback unavailable right now ({tts_err}).")
+            st.markdown("### Voice Output")
+            try:
+                audio_bytes = text_to_audio_bytes(ai_output, lang)
+                if audio_bytes:
+                    st.audio(audio_bytes, format="audio/mp3")
+                else:
+                    st.warning("No readable text available for audio playback.")
+            except Exception as tts_err:
+                st.warning(f"Audio playback unavailable right now ({tts_err}).")
 
 # ========================== Footer ==========================
 st.markdown(
