@@ -1,61 +1,27 @@
-# 🩺 AidMate-Bot  
-### Emergency First-Aid Assistant App
+# AidMate-Bot
 
-**Application:**
-https://aidmate-bot.streamlit.app/
+Bilingual (English and Urdu) emergency first-aid assistant built with Python, Streamlit, deterministic JSON lookup, the Groq Chat Completions API, automatic language detection, and text-to-speech playback.
 
-**Presentation:**
-https://drive.google.com/file/d/1ZMUXUXs87XKbXwv38wHPLb1WHpG_JJL3/view?usp=drivesdk
+## Live Demo
+- **App:** https://aidmate-bot.streamlit.app
+- **Repository:** https://github.com/SUHAN-I/AidMate-Bot
 
+## Features
+- **Bilingual Input & Output:** Detects English or Urdu input (Unicode check + `langdetect`) and formats Urdu responses right-to-left (RTL).
+- **Structured Local Reference Lookup:** Matches user queries against `tag` and `patterns` entries in `data.json` (skipping incomplete/blank entries) and passes relevant reference notes to the LLM.
+- **Model-Agnostic Groq Integration with Failover:** Configured via Streamlit Secrets (`groq_model`, defaulting to `openai/gpt-oss-120b` with automatic fallback to `openai/gpt-oss-20b`). Replaces the earlier `meta-llama/llama-4-scout-17b-16e-instruct` integration after Groq retired that model on free and developer tiers in July 2026.
+- **In-Memory Voice Playback:** Cleans Markdown and emoji characters before generating MP3 speech via `gTTS` using `io.BytesIO`.
+- **Two-Section Output:** Separates adult and child first-aid guidance and highlights emergency warning signs.
 
+## Tech Stack
+- Python, Streamlit
+- Groq Python SDK (`groq>=1.7.0`)
+- `langdetect` (language detection)
+- `gTTS` (text-to-speech audio)
+- Local JSON reference dataset (`data.json`)
 
-**AidMate-Bot** is a smart multilingual emergency chatbot that provides quick, clear, and reliable **first-aid guidance** during medical emergencies. Built with **Groq + LLaMA 3 Scout 17B**, it combines structured health data and AI reasoning with **text support** in **English and Urdu**.
+## Setup (Local or Streamlit Cloud)
 
----
-
-## 🚀 Key Features
-
-### ✅ Multilingual Input & Output
-- Supports both **English** and **Urdu** fluently  
-- Automatically detects input language  
-- Replies in the same language with **voice + text** output  
-
----
-
-### 📦 Hybrid Response (JSON + AI)
-- 🗂 Starts with structured, reliable **first-aid JSON data**  
-- 🤖 Then enhances the response using **Groq-powered AI**, including:
-  - Additional **tips**
-  - **Warnings**
-  - **Steps to follow**
-  - **Natural remedies** (if applicable)
-
----
-
-### 🧠 Prompt-Engineered LLM (LLaMA 3 Scout 17B)
-- Uses **open-source medical reasoning model**  
-- Prompting tailored for:
-  - Emergency tone
-  - Split advice for **adults** and **children**  
-  - Clear step-by-step help  
-  - Professional and trustworthy language  
-
----
-
-### 💬 Streamlit-Based Modern UI
-- Clean, professional **Streamlit interface**
-- Flexible **layout with logo + heading**
-- **Interactive chat-style panel** for user queries
-- **Audio playback** of AI response using gTTS
-
----
-
-## 🔧 Stack Overview
-
-| Tech            | Purpose                                 |
-|------------------|------------------------------------------|
-| `Groq + LLaMA3`  | AI-powered response generation          |
-| `Streamlit`      | Frontend UI and interactivity           |
-| `JSON`           | Base data for emergency conditions      |
-| `gTTS`           | Voice output playback                   |
-| `langdetect`     | Language detection (English/Urdu)       |
+1. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
