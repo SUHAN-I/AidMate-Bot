@@ -1,0 +1,184 @@
+[
+  {
+    "tag": "Cuts",
+    "patterns": ["What to do if Cuts?", "How to cure Cuts?", "Which medicine to apply for Cuts?", "what to apply on cuts?", "Cuts"],
+    "urdu_keywords": ["کٹ", "کٹ لگ", "کٹ گیا", "کٹ گئی", "کٹا", "بلیڈ", "cut", "minor cut"],
+    "responses": ["Wash the cut properly to prevent infection and stop the bleeding by applying pressure for 1-2 minutes until bleeding stops. Apply petroleum jelly to keep the wound moist for quick healing. Finally, cover the cut with a sterile bandage. Oral pain relievers such as acetaminophen may be taken as directed if needed (never apply oral tablets onto a wound)."],
+    "context_set": ""
+  },
+  {
+    "tag": "Abrasions",
+    "patterns": ["how do you treat abrasions?", "Do Abrasions cause scars?", "Abrasions", "what to do if abrasions?", "Which medicine to apply for abrasions?", "How to cure abrasions?"],
+    "urdu_keywords": ["خراش", "چھل گیا", "رگڑ", "kharash"],
+    "responses": ["Begin with washed hands. Gently clean the area with cool to lukewarm water and mild soap. Remove dirt or other particles from the wound using sterilized tweezers. For a mild scrape that is not bleeding, leave the wound uncovered. If the wound is bleeding, use a clean cloth or bandage and apply gentle pressure to stop any bleeding. Cover a wound that bled with a thin layer of topical antibiotic ointment, like Bacitracin, or a sterile moisture barrier ointment, like Aquaphor, then cover with a clean bandage or gauze. Gently clean the wound and change the ointment and bandage once per day. Watch the area for signs of infection, such as pain, redness, or swelling, and see a doctor if you suspect infection."],
+    "context_set": ""
+  },
+  {
+    "tag": "Stings",
+    "patterns": ["How do you treat Sting?", "Stings", "What to do if you get a sting?", "Which medicine to apply if sting?"],
+    "urdu_keywords": ["ڈنک", "شہد کی مکھی", "بھڑ", "مکھی کاٹ", "dank"],
+    "responses": ["Remove any visible stinger immediately by gently scraping it sideways with a flat edge such as a credit card. Wash the sting site with soap and water. Apply ice wrapped in a towel or cloth for up to 20 minutes once every hour as needed to reduce pain and swelling. Hydrocortisone cream can help relieve redness and itching. Oral antihistamines (such as diphenhydramine or loratadine) or oral pain relievers (acetaminophen or ibuprofen) may help adults when appropriate; seek emergency help immediately for signs of severe allergic reaction such as breathing trouble or facial swelling."],
+    "context_set": ""
+  },
+  {
+    "tag": "Splinter",
+    "patterns": ["How to remove Splinters", "How to cure Splinters?", "What to do if I have splinters?", "How do you bring a splinter to the surface?"],
+    "urdu_keywords": ["کانٹا", "پھانس", "پھانچ", "kanta"],
+    "responses": ["Wash your hands and the area gently with soap and water. If the end of the splinter is sticking out, gently grasp it with clean tweezers sterilized with rubbing alcohol and pull it out slowly in the same direction it entered. Clean the area again after removal and cover with a clean bandage if needed. Avoid digging deep into the skin; seek medical help if the splinter is deeply embedded, near an eye, or shows signs of infection."],
+    "context_set": ""
+  },
+  {
+    "tag": "Sprains",
+    "patterns": ["How do you treat a sprain?", "what to do if i get a sprain?", "Which cream to apply if i get a sprain?", "Which medicine to apply if I get a sprain?"],
+    "urdu_keywords": ["موچ", "مڑ گیا", "moch"],
+    "responses": ["Rest the injured joint and avoid putting weight on it. Use an ice pack wrapped in a cloth for 15 to 20 minutes and repeat every two to three hours while awake. Compress the area gently with an elastic bandage (not too tight) to limit swelling, and elevate the limb above heart level when possible. Seek medical evaluation if you cannot bear weight or notice severe deformity or swelling."],
+    "context_set": ""
+  },
+  {
+    "tag": "Strains",
+    "patterns": ["How do you treat a strain?", "what to do if i get a strain?", "Which cream to apply if i get a strain?", "Which medicine to apply if I get a strain?", "How do you diagnose a strain?", "Is heat or ice better for a pulled muscle?"],
+    "urdu_keywords": ["کھچاؤ", "پٹھے کھنچ", "muscle pull", "pulled muscle"],
+    "responses": ["Rest, Ice, Compression, and Elevation (RICE) can help manage mild muscle strains. Avoid straining the muscle for a few days, especially if movement increases pain. Apply an ice pack wrapped in a towel immediately after injury to minimize swelling. Wrap the area gently with an elastic bandage if swelling occurs and elevate when possible. Seek medical care if pain is severe or mobility does not improve."],
+    "context_set": ""
+  },
+  {
+    "tag": "Fever",
+    "patterns": ["How do you treat a mild Fever?", "what to do if i get a mild fever?", "Which medicine to take if I get a mild fever?", "fever"],
+    "urdu_keywords": ["بخار", "تیز بخار", "تپ", "bukhar"],
+    "responses": ["To manage a mild fever at home: 1) Drink plenty of fluids to stay hydrated. 2) Dress in lightweight clothing. 3) Use a light blanket if chilled until chills pass. 4) Rest comfortably. 5) Adults may use appropriate oral fever reducers such as acetaminophen or ibuprofen if safe for them (always follow label dosing and consult a doctor for children or infants). Get medical help if a fever is very high, persists more than a few days, or comes with severe symptoms."],
+    "context_set": ""
+  },
+  {
+    "tag": "Nasal Congestion",
+    "patterns": ["How do you treat nasal Congestion?", "what to do if i get a nasal congestion?", "Which medicine to take if I have a nasal congestion?", "what to do if i have a blocked nose?", "How do you treat a blocked nose?", "How long does nasal congestion last?"],
+    "urdu_keywords": ["بند ناک", "ناک بند", "ناک", "band naak"],
+    "responses": ["When congested, focus on keeping nasal passages moist: 1) Use a cool-mist humidifier or vaporizer. 2) Drink plenty of fluids to thin mucus. 3) Place a warm, damp towel gently on the face to ease discomfort. Saline nasal sprays or drops can also help safely loosen mucus."],
+    "context_set": ""
+  },
+  {
+    "tag": "Cough",
+    "patterns": ["How to cure cough?", "How do you treat cough?", "what to do if i get a cough?", "Which medicine to take if I get cough?", "How do you get rid of cough?"],
+    "urdu_keywords": ["کھانسی", "کھانس", "khansi"],
+    "responses": ["1) Honey: Mix 1-2 teaspoons of honey with warm water or herbal tea once or twice a day. Do NOT give honey to children under 1 year of age. 2) Ginger: Steep fresh ginger slices in hot water for a few minutes and sip warm. 3) Fluids: Staying hydrated helps soothe the throat and thin mucus. Seek medical care if coughing involves difficulty breathing, high fever, or lasts longer than expected."],
+    "context_set": ""
+  },
+  {
+    "tag": "Sore Throat",
+    "patterns": ["How do you treat sore throat?", "what to do if i get a sore throat?", "Which medicine to take if I get a sore throat?", "How to cure sore throat?"],
+    "urdu_keywords": ["گلا", "گلے", "گلا خراب", "gala"],
+    "responses": ["1) Get plenty of rest and drink lots of warm or cool fluids. 2) Adults and older children can gargle gently with warm salt water. 3) Sip broth or warm tea with honey (do NOT give honey to a child under 12 months of age). Seek medical advice if swallowing or breathing becomes difficult, or if symptoms persist."],
+    "context_set": ""
+  },
+  {
+    "tag": "Gastrointestinal problems",
+    "patterns": ["How do you treat gas problems?", "what to do if i have Gastrointestinal problems?", "Which medicine to take if I get gas problem?", "How to cure Gas problems?"],
+    "urdu_keywords": ["گیس", "بدہضمی", "معدہ", "gas", "acidity"],
+    "responses": ["1) Replenish body fluids with clean water or oral rehydration solution. 2) Do not take antidiarrheal drugs, laxatives, or pain medications unless advised by a medical professional. 3) Antacids may help per professional recommendation. 4) Eat light, non-spicy meals. 5) Seek medical help if symptoms are severe, frequent, or continue to worsen."],
+    "context_set": ""
+  },
+  {
+    "tag": "Skin problems",
+    "patterns": ["How do you treat Skin problems?", "what to do if i get a skin allergy?", "Which medicine to take if I get a skin allergy?", "How to cure skin allergy?"],
+    "urdu_keywords": ["خارش", "الرجی", "جلد", "kharish", "allergy"],
+    "responses": ["For mild skin irritation or itching: 1) Cool compresses can soothe discomfort. 2) Calamine lotion or fragrance-free moisturizers may ease itching. 3) Hydrocortisone cream or oral antihistamines may help when advised. 4) Colloidal oatmeal baths can calm irritated skin. 5) Talk to a doctor for persistent rashes, and seek urgent care if swelling of the face or trouble breathing occurs."],
+    "context_set": ""
+  },
+  {
+    "tag": "Abdominal Pain",
+    "patterns": ["How do you treat Abdominal Pain?", "what to do if i get Abdominal Pain?", "Which medicine to take if I get Abdominal Pain?", "How to cure Abdominal Pain?"],
+    "urdu_keywords": ["پیٹ درد", "پیٹ", "pait", "pait dard", "stomach pain"],
+    "responses": ["For mild stomach upset: 1) Offer clear fluids to sip, such as water, clear broth, or diluted juice. 2) Stick to bland foods such as plain toast, crackers, rice, or applesauce. 3) Avoid spicy, greasy, caffeinated, or carbonated foods and drinks until symptoms settle. Seek urgent medical attention for severe, sharp, worsening pain, persistent vomiting, blood, or fever."],
+    "context_set": ""
+  },
+  {
+    "tag": "Bruises",
+    "patterns": ["How do you treat Bruises?", "what to do if i get a Bruise?", "Which medicine to take if I get a Bruise?", "How to cure Bruises?"],
+    "urdu_keywords": ["نیل", "چوٹ کا نشان", "neel"],
+    "responses": ["1) Apply an ice pack wrapped in a towel to the bruise for 10 to 20 minutes. 2) Repeat several times a day during the first day or two as needed. 3) Elevate the area if possible and wrap gently with an elastic bandage if swelling occurs. Seek medical care if bruising is severe, unexplained, or accompanied by extreme swelling or inability to move the limb."],
+    "context_set": ""
+  },
+  {
+    "tag": "Broken Toe",
+    "patterns": ["How do you treat a Broken Toe?", "what to do if i get a Broken Toe?", "Which medicine to take if I get a Broken Toe?", "How to cure Broken Toe?"],
+    "urdu_keywords": ["انگوٹھا", "پاؤں کی انگلی", "toe"],
+    "responses": ["1) To help decrease pain and swelling in a suspected broken toe, elevate the foot, apply a wrapped ice pack, and stay off the foot. 2) Wear a stiff-soled protective shoe if walking is unavoidable. 3) Seek medical evaluation—especially if the toe looks bent, there is an open wound, or severe pain persists."],
+    "context_set": ""
+  },
+  {
+    "tag": "Choking",
+    "patterns": ["How do you treat Choking?", "what to do if i get a Choke?", "Which medicine to take if I get Choked?", "How to cure Choking?"],
+    "urdu_keywords": ["گلا گھٹ", "پھنس", "دم گھٹ", "سانس رک", "choke"],
+    "responses": ["1) If the person can cough forcefully, encourage them to keep coughing to clear the blockage. 2) If they cannot breathe, speak, or cough effectively, call emergency services immediately. 3) For responsive adults and older children, alternate back blows between the shoulder blades and abdominal thrusts (for infants under 1 year, use gentle back slaps and chest thrusts—never abdominal thrusts)."],
+    "context_set": ""
+  },
+  {
+    "tag": "Wound",
+    "patterns": ["How do you treat a wound?", "what to do if i get a Wound?", "Which medicine to take if I get wounded?", "How to cure a wound?"],
+    "urdu_keywords": ["زخم", "خون بہ", "zakham", "khoon"],
+    "responses": ["1) Rinse minor wounds with clean water and apply firm, direct pressure with sterile gauze, a bandage, or a clean cloth to stop bleeding. 2) If blood soaks through the cloth, place another clean cloth on top and keep applying pressure without removing the first. 3) Elevate the injured limb if safe to do so. 4) Once bleeding stops, cover with a clean bandage. Call emergency services for heavy, spurting, or uncontrolled bleeding."],
+    "context_set": ""
+  },
+  {
+    "tag": "Diarrhea",
+    "patterns": ["How do you treat Diarrhea?", "what to do if i get Diarrhea?", "Which medicine to take if I get Diarrhea?", "How to cure Diarrhea?"],
+    "urdu_keywords": ["دست", "اسہال", "لوز موشن", "dast", "loose motion"],
+    "responses": ["1) Staying hydrated with clean water and oral rehydration solution (ORS) is essential to replace lost fluids and electrolytes. 2) Avoid dairy, greasy, or very sugary foods if they worsen symptoms. 3) Seek medical advice if diarrhea lasts more than 2 days, involves blood, high fever, or signs of dehydration (especially in young children and older adults)."],
+    "context_set": ""
+  },
+  {
+    "tag": "Headache",
+    "patterns": ["How do you treat a mild Headache?", "what to do if i get a mild Headache?", "Which medicine to take if I have a mild headache?", "How to cure a mild headache?"],
+    "urdu_keywords": ["سر درد", "سر میں درد", "sar dard"],
+    "responses": ["Rest in a quiet, dimly lit room, drink water, and place a cool cloth on the forehead. Adults may take appropriate oral pain relievers such as acetaminophen or ibuprofen if medically safe (avoid NSAIDs in heart or kidney failure; never give aspirin to anyone under age 18). Seek emergency care for a sudden, severe headache, confusion, fever, stiff neck, or head injury."],
+    "context_set": ""
+  },
+  {
+    "tag": "Cold",
+    "patterns": ["How do you treat a Cold?", "what to do if i get a mild Cold?", "Which medicine to take if I have a Cold?", "How to cure Cold?"],
+    "urdu_keywords": ["نزلہ", "زکام", "ٹھنڈ", "nazla", "zukam"],
+    "responses": ["1) Rest and stay well hydrated with water, warm broth, or herbal tea to help soothe the throat and loosen congestion. 2) A cool-mist humidifier and saline nasal spray can help ease stuffiness. 3) Eat balanced, nutrient-rich foods. Most mild colds improve with supportive home care; see a doctor if symptoms worsen or breathing becomes difficult."],
+    "context_set": ""
+  },
+  {
+    "tag": "Rash",
+    "patterns": ["How do you treat Rashes?", "what to do if i get a Rash?", "Which medicine to take if I have a Rash?", "How to cure Rash?"],
+    "urdu_keywords": ["دانے", "خارش", "ریش", "danay", "rash"],
+    "responses": ["Keep the affected area clean, cool, and dry. Cool compresses, calamine lotion, or gentle fragrance-free moisturizers (such as aloe vera gel for mild soothing) may reduce itching. Avoid scratching to prevent infection. Seek medical advice if a rash spreads quickly, blisters, comes with a fever, or involves swelling of the face or throat."],
+    "context_set": ""
+  },
+  {
+    "tag": "Snake bite",
+    "patterns": ["How do you treat a snake bite?", "what to do if i get a snake bite?", "Which medicine to take if I get a snake bite?", "How to cure snake bite?", "i got bit by a snake"],
+    "urdu_keywords": ["سانپ", "سانپ کاٹ", "saanp"],
+    "responses": ["Call emergency services immediately. While waiting for medical help: 1) Move the person safely away from the snake. 2) Keep the person calm, lying down, and as still as possible to slow venom spread. 3) Keep the bitten limb immobilized at or slightly below heart level as advised locally. 4) Remove tight jewelry, watches, or shoes near the bite before swelling starts. 5) Cover loosely with a clean, dry dressing. Do NOT cut the wound, suck out venom, or apply a tight tourniquet."],
+    "context_set": ""
+  },
+  {
+    "tag": "Animal bite",
+    "patterns": ["How do you treat an animal bite?", "How do you treat a monkey bite?", "How do you treat a dog bite?", "what to do if i get an animal bite?", "Which medicine to take if I get a monkey bite?", "How to cure dog bite?", "i got bit by a dog"],
+    "urdu_keywords": ["کتا", "کتے", "بندر", "بلی", "جانور کاٹ", "kutta", "dog bite"],
+    "responses": ["1) Wash the bite immediately and thoroughly with soap and running water for several minutes. 2) Apply gentle pressure with a clean cloth to stop minor bleeding. 3) Apply an antiseptic/antibacterial ointment if minor and cover with a clean bandage. 4) Watch for signs of infection. 5) Seek prompt medical evaluation for any deep bite or possible rabies exposure (such as dog, cat, or monkey bites) and tetanus check."],
+    "context_set": ""
+  },
+  {
+    "tag": "Drowning",
+    "patterns": ["What to do if someone is Drowning?", "what to do if someone drowned?", "What steps to take if i see a drowning person?", "How to help a drowning person?"],
+    "urdu_keywords": ["ڈوب", "پانی میں ڈوب", "doob"],
+    "responses": ["1) Ensure scene safety first and call emergency services immediately—do not enter unsafe water without training. 2) Once the person is safely out of the water, check responsiveness and normal breathing. 3) If unresponsive and not breathing normally, begin CPR immediately following standard emergency guidance (rescue breaths plus chest compressions if trained, or hands-only chest compressions if untrained) until help arrives."],
+    "context_set": ""
+  },
+  {
+    "tag": "CPR",
+    "patterns": ["How to give CPR?", "what to do in a CPR?", "What steps to take in a CPR?", "How to help a drowning person in CPR?"],
+    "urdu_keywords": ["سی پی آر", "سانس رک", "دل بند", "cpr"],
+    "responses": ["Call emergency services immediately and send someone for an AED if available. 1) For an adult, place the heel of one hand on the center of the chest with the other hand on top, and push hard and fast (about 2 inches / 5 cm deep) at 100–120 compressions per minute, allowing the chest to fully recoil between pushes. 2) For a child, use one or two hands depending on size, pressing about 2 inches (5 cm) deep. 3) For an infant, use two fingers on the breastbone just below the nipple line, pressing about 1.5 inches (4 cm) deep. Continue until the person shows signs of life or emergency responders take over."],
+    "context_set": ""
+  },
+  {
+    "tag": "Fracture",
+    "patterns": ["How do you treat a Fracture?", "what to do if i get a Fracture?", "Which medicine to take if I have a Fracture?", "How to cure a Fracture?"],
+    "urdu_keywords": ["ہڈی", "ہڈی ٹوٹ", "فریکچر", "haddi", "toot"],
+    "responses": ["1) Call for medical help and stop any external bleeding with gentle pressure using a clean cloth (avoid pressing directly on protruding bone). 2) Immobilize the injured area—do NOT try to realign the bone or push a protruding bone back in. 3) Apply wrapped ice packs to limit swelling and ease pain. 4) Watch for shock (pale skin, faintness, rapid breathing); keep the person warm, calm, and lying still until medical care arrives."],
+    "context_set": ""
+  }
+]
