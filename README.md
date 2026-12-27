@@ -3,7 +3,7 @@
 Bilingual (English & Urdu) emergency first-aid assistant built with Python, Streamlit, modular local JSON retrieval, the Groq Chat Completions API, and natural neural voice playback (`edge-tts` with `gTTS` fallback).
 
 ## Live Demo
-- **App:** https://aidmate-bot.streamlit.app
+- **App:** https://aid-mate-bot.streamlit.app
 - **Repository:** https://github.com/SUHAN-I/AidMate-Bot
 
 ## Project Structure
