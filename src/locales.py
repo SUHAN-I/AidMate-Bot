@@ -25,7 +25,7 @@ UI_TEXT = {
             "infant": "Extra-delicate steps for babies under 12 months (no honey; never abdominal thrusts).",
         },
         "input_label": "2. Describe the injury or emergency",
-        "input_placeholder": "e.g., Minor kitchen cut, mild fever, snake bite, choking, or fracture...",
+        "input_placeholder": "e.g., Minor kitchen cut, mild fever, Burn, choking, or fracture...",
         "quick_label": "Quick First-Aid Kit Topics",
         "quick_items": [
             ("🩹 Minor Cut", "How to treat a minor cut?"),
